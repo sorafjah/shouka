@@ -1,0 +1,17 @@
+食べ物の旅（shouka）で使っているもの
+
+■ 臓器と皮ふの形（data/body.bin）
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+https://dbarchive.biosciencedbc.jp/jp/bodyparts3d/
+https://creativecommons.org/licenses/by/4.0/deed.ja
+変更点：食道・胃・十二指腸・大腸・虫垂・直腸・肝臓・胆のう・すい臓・皮ふを取り出し、なめらかにして面の数を減らした。
+皮ふは、うでと足の部分を切り取った。小腸（十二指腸より先）・口の中・だ液せん・胆汁の通り道は、見やすいように新しく作った模式的な形。
+STL ファイルは https://github.com/Kevin-Mattheus-Moerman/BodyParts3D から取得した。
+
+■ three.js 0.169.0
+Copyright © 2010-2024 three.js authors / MIT License
+https://github.com/mrdoob/three.js/blob/r169/LICENSE
+
+■ BIZ UDPGothic
+Copyright 2022 The BIZ UDGothic Project Authors / SIL Open Font License 1.1
+https://github.com/googlefonts/morisawa-biz-ud-gothic
