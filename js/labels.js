@@ -1,5 +1,5 @@
 // 3Dの中のものに付ける名前の札。左右にならべて、線でつなぐ
-import { clamp } from './util.js?v=20261224a';
+import { clamp } from './util.js?v=20261225a';
 const mk = (s, t) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); s.append(e); return e; };
 export class Labels {
   constructor(host) { this.host = host; this.svg = mk({ append: e => host.append(e) }, 'svg'); this.svg.setAttribute('class', 'lines'); this.L = []; this.key = ''; }

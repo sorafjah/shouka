@@ -1,6 +1,6 @@
 // 体の世界：本物の臓器の形（BodyParts3D）と、食べ物の通り道
-import { T, V, clamp, lerp, damp, smooth, Path, World, backdrop, canvasTex, getEnv } from './util.js?v=20261224a';
-import { R, FOODPIC, UI } from './text.js?v=20261224a'; import { Labels } from './labels.js?v=20261224a';
+import { T, V, clamp, lerp, damp, smooth, Path, World, backdrop, canvasTex, getEnv } from './util.js?v=20261225a';
+import { R, FOODPIC, UI } from './text.js?v=20261225a'; import { Labels } from './labels.js?v=20261225a';
 // 食べ物が通る臓器（pass）と、通らずに消化液を出す臓器。色は模式的
 export const ORG = {
   mouth: { n: '口', pass: 1, g: ['mouth'], c: '#e88a86' }, sal: { n: 'だ液せん', pass: 0, g: ['sal', 'sald'], c: '#8ec6d8' }, eso: { n: '食道', pass: 1, g: ['eso'], c: '#e39a8c' }, sto: { n: '胃', pass: 1, g: ['sto'], c: '#e5788a' },

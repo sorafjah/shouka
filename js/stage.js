@@ -1,5 +1,5 @@
 // 3Dの画面：描く・動かす・さわる
-import { T, clamp, easeIO } from './util.js?v=20261224a'; import { CFG } from './cfg.js?v=20261224a';
+import { T, clamp, easeIO } from './util.js?v=20261225a'; import { CFG } from './cfg.js?v=20261225a';
 export class Stage {
   constructor(el) {
     this.el = el; const r = this.r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); el.prepend(r.domElement); r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = 1;
@@ -9,7 +9,7 @@ export class Stage {
   tween(ms, fn = () => { }, ez = easeIO) { return new Promise(res => this.tw.push({ t: 0, ms, fn, ez, res })); }
   wait(ms) { return this.tween(ms); } kill() { this.tw = []; }
   tick(dt) { this.frames++; if (this.paused) return; for (const w of this.tw.slice()) { if (!this.tw.includes(w)) continue; w.t += dt * 1000; const x = Math.min(1, w.t / w.ms); w.fn(w.ez(x), x); if (x >= 1) { this.tw = this.tw.filter(o => o !== w); w.res(); } } if (this.main) this.main.update(dt); if (this.onTick) this.onTick(dt); }
-  draw() { if (!this.w || !this.main) return; this.main.prepare(this.w, this.h); this.r.render(this.main.scene, this.main.cam); }
+  draw() { if (!this.w || !this.main) return; this.main.prepare(this.w, this.h); if (!this.main.flat) this.r.render(this.main.scene, this.main.cam); }
   // 重い端末では、画面の細かさを少しずつ下げて動きのなめらかさを守る
   pace(ms) { this.pt = (this.pt || 0) + ms; this.pn = (this.pn || 0) + 1; if (this.pn < 50) return; const av = this.pt / this.pn; this.pt = this.pn = 0; if (av > 27 && this.dpr > 1) { this.cap = Math.max(1, this.dpr * .8); this.resize(); } }
   loop() { let last = performance.now(); const f = now => { requestAnimationFrame(f); if (this.manual) return; const raw = now - last, dt = Math.min(CFG.maxDt, raw / 1000); last = now; if (raw < 250 && !this.paused) this.pace(raw); if (this.paused && this.still) return; this.tick(dt); this.draw(); this.still = this.paused; }; requestAnimationFrame(f); }
